@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#246bfd">
+  <title>Рабочие границы — Планёрка</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="Планёрка, начало">
+        <img id="brand-logo" width="43" height="26" alt="">
+        <span>ПЛАНЁРКА</span>
+      </a>
+      <a id="site-link" class="site-link" hidden>На&nbsp;сайт <span class="arrow-icon arrow-icon--external" aria-hidden="true"></span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <h1 id="page-title" class="page-title">Рабочие границы</h1>
+    <p id="status" role="status">Загружаем ситуации…</p>
+    <button id="retry" class="action" type="button" hidden>Попробовать ещё раз</button>
+    <section id="collections" class="collection-screen" aria-labelledby="collections-title" hidden>
+      <h2 id="collections-title" class="A_Heading" tabindex="-1">Выберите подборку</h2>
+      <div id="collection-list" class="collection-list"></div>
+      <p class="collections-note">Скоро появятся новые подборки.</p>
+    </section>
+
+    <section id="deck" class="deck" aria-label="Колода ситуаций" hidden>
+      <div class="deck-toolbar">
+        <button id="all-collections" class="text-action" type="button"><span class="arrow-icon arrow-icon--left" aria-hidden="true"></span> Все подборки</button>
+        <button id="show-onboarding" class="text-action" type="button" aria-haspopup="dialog" aria-controls="onboarding"><span class="help-icon" aria-hidden="true">?</span>Как отвечать</button>
+        <p id="progress" class="progress" aria-live="polite"></p>
+        <progress id="progress-bar" aria-label="Прогресс по карточкам"></progress>
+      </div>
+      <div class="flip-stage">
+        <article id="front" class="W_Card situation face" aria-labelledby="card-title">
+          <div class="story-meta">
+            <span class="story-source"><img src="./story-card/author.svg" alt="">Рабочая ситуация</span>
+            <div id="tags" class="tags"></div>
+            <span id="swipe-preview" class="swipe-preview" aria-hidden="true"></span>
+          </div>
+          <div id="card-art" class="card-art card-art--story" aria-hidden="true" hidden></div>
+          <div class="story-content">
+            <h2 id="card-title" class="A_Heading" tabindex="-1"></h2>
+            <p id="excerpt" class="excerpt"></p>
+          </div>
+          <fieldset class="choices" aria-describedby="privacy-note">
+            <legend>Для&nbsp;вас это приемлемо?</legend>
+            <div id="choices" class="choice-list"></div>
+          </fieldset>
+          <p id="privacy-note" class="note">Личный ответ хранится в&nbsp;браузере и&nbsp;не&nbsp;влияет на&nbsp;голоса на&nbsp;сайте.</p>
+        </article>
+        <article id="back" class="W_Card situation face" aria-labelledby="back-title" hidden>
+          <h2 id="back-title" class="A_Heading" tabindex="-1"></h2>
+          <p id="personal-result" class="personal-result" hidden></p>
+          <div>
+            <h3 class="section-title">Мнение сообщества</h3>
+            <div id="comparison"></div>
+          </div>
+          <div id="advice" class="editorial-advice"></div>
+          <div>
+            <h3 class="section-title">Разобраться глубже</h3>
+            <div id="resources" class="resources"></div>
+          </div>
+          <div class="card-controls">
+            <button id="change" type="button" class="action action--secondary">Изменить ответ</button>
+            <button id="next" type="button" class="action"></button>
+          </div>
+        </article>
+      </div>
+      <div class="deck-footer">
+        <button id="previous" class="text-action" type="button"><span class="arrow-icon arrow-icon--left" aria-hidden="true"></span> Предыдущая карточка</button>
+        <button id="restart" class="text-action" type="button">Начать заново</button>
+      </div>
+    </section>
+
+    <section id="summary" class="W_Card situation result" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title" class="A_Heading" tabindex="-1">Как совпали ваши ответы</h2>
+      <p id="result-value" class="result-value"></p>
+      <p id="result-detail"></p>
+      <p id="result-meaning" class="note"></p>
+      <div class="card-controls result-controls">
+        <a id="share" class="action" hidden>Поделиться мнением в&nbsp;обсуждении <span class="arrow-icon arrow-icon--external" aria-hidden="true"></span></a>
+        <div class="result-links">
+          <button id="summary-collections" type="button">К&nbsp;подборкам</button>
+          <button id="restart-summary" type="button">Начать заново</button>
+        </div>
+      </div>
+      <div id="result-followup" class="result-followup" hidden>
+        <a id="subscribe-link" class="followup-link">
+          <span><strong>Подписаться на&nbsp;новости</strong><small>Чтобы узнавать о&nbsp;новых подборках</small></span>
+          <span class="arrow-icon arrow-icon--external" aria-hidden="true"></span>
+        </a>
+        <a id="stories-link" class="followup-link">
+          <span><strong>Читать новые истории</strong><small>Открыть ленту на&nbsp;сайте «Планёрки»</small></span>
+          <span class="arrow-icon arrow-icon--external" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <dialog id="onboarding" class="onboarding" aria-labelledby="onboarding-title">
+    <h2 id="onboarding-title" class="A_Heading">Как отвечать на&nbsp;карточки</h2>
+    <div class="swipe-demo" aria-hidden="true">
+      <span class="swipe-demo-arrow swipe-demo-arrow--left arrow-icon arrow-icon--left"></span>
+      <div class="swipe-demo-card">
+        <span>Рабочая ситуация</span>
+        <strong>Для&nbsp;вас это приемлемо?</strong>
+      </div>
+      <span class="swipe-demo-arrow swipe-demo-arrow--right arrow-icon"></span>
+    </div>
+    <div class="onboarding-directions">
+      <p><span class="arrow-icon arrow-icon--left" aria-hidden="true"></span><strong>Влево</strong><small>Нет, неприемлемо</small></p>
+      <p><span class="arrow-icon" aria-hidden="true"></span><strong>Вправо</strong><small>Да, приемлемо</small></p>
+    </div>
+    <p>Можно нажать на&nbsp;кнопку вместо свайпа. Если ответ зависит от&nbsp;условий, выберите третий вариант.</p>
+    <form method="dialog"><button class="action" autofocus>Понятно</button></form>
+  </dialog>
+  <footer class="shell footer">Планёрка · медиасервис о&nbsp;рабочем опыте</footer>
+</body>
+</html>
